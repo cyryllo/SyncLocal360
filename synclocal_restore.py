@@ -2,9 +2,7 @@
 """
 SyncLocal360 - Przywracanie projektów do chmury (wsadowe wgrywanie .f3d).
 
-Część dodatku SyncLocal360, opartego na dodatku NoCloud2 autorstwa
-Kamila Sokalskiego (https://modelowanie3d.org), wydanym na licencji
-otwartej z wymogiem uznania autorstwa.
+Część dodatku SyncLocal360 (Cyryl Sochacki).
 
 Co robi:
   * skanuje wskazany katalog w poszukiwaniu plików .f3d (folder SyncLocal360
@@ -21,7 +19,7 @@ Co robi:
 import adsk.core, adsk.fusion, traceback
 import os, re, json, shutil, tempfile, datetime, time
 
-import synclocal_core
+import synclocal_settings
 
 CMD_ID = 'SyncLocal360_CloudRestore'
 EVENT_ID = 'SyncLocal360_CloudRestoreEvent'
@@ -445,7 +443,7 @@ class RestoreCommandCreatedHandler(adsk.core.CommandCreatedEventHandler):
             cmd.okButtonText = 'Wyślij do chmury'
             cmd.setDialogMinimumSize(460, 520)
             inputs = cmd.commandInputs
-            settings = synclocal_core.load_settings()
+            settings = synclocal_settings.load()
 
             _state.clear()
             _state['list_inputs'] = []

@@ -2,9 +2,7 @@
 """
 SyncLocal360 - Kopia zapasowa z chmury (wsadowy zapis wybranych projektów).
 
-Część dodatku SyncLocal360, opartego na dodatku NoCloud2 autorstwa
-Kamila Sokalskiego (https://modelowanie3d.org), wydanym na licencji
-otwartej z wymogiem uznania autorstwa.
+Część dodatku SyncLocal360 (Cyryl Sochacki).
 
 Co robi:
   * pokazuje okno z listą projektów z chmury Fusion (aktywny hub),
@@ -19,8 +17,8 @@ Co robi:
 import adsk.core, adsk.fusion, traceback
 import os, json, datetime, time, base64, shutil
 
-import synclocal_core
 import synclocal_files
+import synclocal_settings
 
 CMD_ID = 'SyncLocal360_CloudBackup'
 EVENT_ID = 'SyncLocal360_CloudBackupEvent'
@@ -119,27 +117,14 @@ def _read_json(path):
 
 
 def _build_folder_index(dest_dir):
-    """Jednorazowy spis folderu kopii: id pliku w chmurze -> nazwa folderu.
-    (cloud_id z tej kopii albo doc_id - tak zapisywał migrator NoCloud2.)"""
-    index = {}
-    if os.path.isdir(dest_dir):
-        for entry in os.listdir(dest_dir):
-            meta = _read_json(os.path.join(dest_dir, entry, 'config.json'))
-            for key in ('doc_id', 'cloud_id'):   # cloud_id ma pierwszeństwo
-                if meta.get(key):
-                    index[meta[key]] = entry
-    return index
+    """Jednorazowy spis folderu kopii: id pliku w chmurze -> nazwa folderu."""
+    return synclocal_files.folder_index(dest_dir)
 
 
 def _find_folder_for_cloud_file(dest_dir, base_name, cloud_id, index=None):
-    """Zwraca folder, który już należy do tego pliku z chmury. Jeśli go nie ma,
-    zwraca nową, unikalną nazwę, która nie nadpisze innych projektów o tej samej nazwie."""
-    if index is None:
-        index = _build_folder_index(dest_dir)
-    folder = index.get(cloud_id)
-    if folder and os.path.isdir(os.path.join(dest_dir, folder)):
-        return folder
-    return synclocal_core.resolve_unique_folder(dest_dir, base_name, doc_id=cloud_id)
+    """Folder, który już należy do tego pliku z chmury, albo nowa, wolna nazwa,
+    która nie nadpisze innych projektów o tej samej nazwie."""
+    return synclocal_files.find_project_folder(dest_dir, base_name, [cloud_id], index)
 
 
 def _find_open_document(app, data_file):
@@ -181,7 +166,7 @@ def _save_cloud_thumbnail(data_file, png_path, timeout=20):
                 return True
         except Exception:
             pass
-        return synclocal_core.save_via_ascii_path(png_path, data_obj.saveToFile)
+        return synclocal_files.save_via_ascii_path(png_path, data_obj.saveToFile)
     except Exception:
         return False
 
@@ -207,7 +192,7 @@ def _save_thumbnail(app, png_path, fit_view):
             pass
         viewport.saveAsImageFile(path, 400, 400)
 
-    synclocal_core.save_via_ascii_path(png_path, _capture)
+    synclocal_files.save_via_ascii_path(png_path, _capture)
 
 
 def _is_active(app, doc):
@@ -300,7 +285,7 @@ def backup_data_file(app, data_file, project_name, folder_path, job):
     wyłącznie .step (plik i tak trzeba otworzyć w tle, ale bez ponownego
     zapisu .f3d i miniatury)."""
     dest_dir = job['dest']
-    base_name = synclocal_core.sanitize_filename(data_file.name)
+    base_name = synclocal_files.safe_name(data_file.name)
     index = job.get('folder_index')
     folder = _find_folder_for_cloud_file(dest_dir, base_name, data_file.id, index)
     target_dir = os.path.join(dest_dir, folder)
@@ -467,10 +452,10 @@ def sync_open_document(app, doc, reason, keep_previous=False):
         data_file = None
     if data_file is None:
         return None
-    settings = synclocal_core.load_settings()
+    settings = synclocal_settings.load()
     project_name, path = cloud_location(data_file)
     job = {
-        'dest': synclocal_core.get_vault_dir(),
+        'dest': synclocal_settings.vault_dir(),
         'skip_existing': False,          # zapis w Fusion = nowa treść, zawsze eksportujemy
         'step': bool(settings.get('backup_step', False)),
         'reason': reason,
@@ -750,12 +735,7 @@ class BackupExecuteHandler(adsk.core.CommandEventHandler):
         app = adsk.core.Application.get()
         try:
             inputs = args.command.commandInputs
-            dest = inputs.itemById('bkDir').value or synclocal_core.get_vault_dir()
-            # Folder kopii to też folder Szybkiego Zapisu, aktualizacji po zapisie i galerii.
-            settings = synclocal_core.load_settings()
-            if dest and settings.get('vault_dir') != dest:
-                settings['vault_dir'] = dest
-                synclocal_core.save_settings(settings)
+            dest = inputs.itemById('bkDir').value or synclocal_settings.vault_dir()
             job = {
                 'dest': dest,
                 'skip_existing': inputs.itemById('bkSkip').value,
@@ -780,7 +760,8 @@ class BackupExecuteHandler(adsk.core.CommandEventHandler):
                 app.userInterface.messageBox('Nie zaznaczono żadnego pliku do zapisu.')
                 return
 
-            synclocal_core.save_settings({'backup_step': job['step']})
+            # Folder kopii to też folder Szybkiego Zapisu, aktualizacji po zapisie i galerii.
+            synclocal_settings.update({'backup_step': job['step'], 'vault_dir': dest})
             _pending_job = job
             app.fireCustomEvent(EVENT_ID, '')
         except Exception:
@@ -803,7 +784,7 @@ class BackupCommandCreatedHandler(adsk.core.CommandCreatedEventHandler):
             cmd.okButtonText = 'Zapisz zaznaczone'
             cmd.setDialogMinimumSize(460, 520)
             inputs = cmd.commandInputs
-            settings = synclocal_core.load_settings()
+            settings = synclocal_settings.load()
 
             _state.clear()
             _state['projects'] = []

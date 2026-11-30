@@ -2,9 +2,7 @@
 """
 SyncLocal360 - galeria lokalnych kopii w przeglądarce.
 
-Część dodatku SyncLocal360 (Cyryl Sochacki), opartego na dodatku NoCloud2
-autorstwa Kamila Sokalskiego (https://modelowanie3d.org), wydanym na licencji
-otwartej z wymogiem uznania autorstwa.
+Część dodatku SyncLocal360 (Cyryl Sochacki).
 
 Mały serwer HTTP (tylko biblioteka standardowa) dostępny wyłącznie
 z tego komputera (127.0.0.1). Pokazuje projekty z folderu kopii
@@ -12,7 +10,7 @@ i pozwala przypisywać im kategorie, etykiety, notatki i gwiazdki.
 
 Dane:
   * <projekt>/config.json:
-      tag       - kategoria (pole z NoCloud2; "unassigned" = brak kategorii);
+      tag       - kategoria ("unassigned" = brak kategorii; nazwa pola jak w starszych kopiach);
                   podkategorie oddziela "/", np. "Meble/Krzesła"
       tags      - lista etykiet
       note      - notatka
@@ -521,14 +519,11 @@ _fusion_handlers = []
 def _fusion_do(action, folder):
     """Wywoływane w wątku głównym Fusion (custom event)."""
     import adsk.core
-    import synclocal_core
+    import synclocal_fusion
     app = adsk.core.Application.get()
     ui = app.userInterface
     try:
-        if action == 'insert':
-            ok, msg = synclocal_core.import_from_vault(folder)
-        else:
-            ok, msg = synclocal_core.open_from_vault(folder)
+        ok, msg = synclocal_fusion.load_copy(folder, into_active=(action == 'insert'))
         if not ok:
             ui.messageBox(f'SyncLocal360 - galeria:\n{msg}')
     except Exception as e:
@@ -539,7 +534,7 @@ def start_in_fusion():
     """Uruchamia serwer (jeśli jeszcze nie działa) i otwiera galerię w przeglądarce."""
     global _server, _fusion_event
     import adsk.core
-    import synclocal_core
+    import synclocal_settings
     app = adsk.core.Application.get()
 
     if _fusion_event is None:
@@ -564,7 +559,7 @@ def start_in_fusion():
         app.fireCustomEvent(FUSION_EVENT_ID, json.dumps({'action': action, 'folder': folder}))
 
     if _server is None:
-        _server = _GalleryServer(synclocal_core.get_vault_dir, fusion_action=fire)
+        _server = _GalleryServer(synclocal_settings.vault_dir, fusion_action=fire)
         _server.start()
     webbrowser.open(_server.url)
     return _server.url

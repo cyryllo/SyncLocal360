@@ -11,7 +11,7 @@
 #   * licencja:    NOTICE.md -> /usr/share/doc/synclocal360-galeria/copyright.
 #
 # Użycie: tools/fix_deb.sh <wejście.deb> <wyjście.deb>
-# Część projektu SyncLocal360 (Cyryl Sochacki), opartego na NoCloud2 Kamila Sokalskiego.
+# Część projektu SyncLocal360 (Cyryl Sochacki).
 set -euo pipefail
 
 IN=$1

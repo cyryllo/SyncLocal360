@@ -1,45 +1,30 @@
-# SyncLocal360 – autorzy i licencja
+# SyncLocal360 – autor i historia projektu
 
-## Autorzy
+## Autor
 
-- **Cyryl Sochacki** – SyncLocal360: kopia z chmury, przywracanie do chmury, galeria,
-  aplikacja na Linuksa.
-- **Kamil Sokalski** – autor oryginalnego dodatku **NoCloud2** (https://modelowanie3d.org),
-  na którym SyncLocal360 jest oparty.
+**Cyryl Sochacki** – dodatek do Autodesk Fusion (kopia z chmury, przywracanie do chmury,
+Szybki Zapis, aktualizacja kopii po zapisie, ochrona zmian poza Fusion), galeria
+i aplikacja na Linuksa.
 
-## Pochodzenie kodu
+## Historia
 
-SyncLocal360 powstał jako fork dodatku NoCloud2, udostępnionego przez Kamila Sokalskiego
-na licencji otwartej z wymogiem uznania autorstwa. Zgodnie z tym wymogiem informacja
-o autorze oryginału pozostaje w nagłówkach plików, w manifeście dodatku, w README,
-na stronie projektu i w samej galerii.
+SyncLocal360 powstał 11.11.2026 jako fork dodatku **NoCloud2** Kamila Sokalskiego
+(https://modelowanie3d.org), udostępnionego na licencji otwartej z wymogiem uznania autorstwa.
+Z NoCloud2 pochodziły: zapis aktywnego projektu do folderu (Szybki Zapis), ustawienia,
+autozapis, dodawanie przycisków do panelu oraz ikony Szybkiego Zapisu i Ustawień.
 
-Z NoCloud2 pochodzą (z modyfikacjami):
+W wersji **1.1.0** (30.11.2026) te części zostały napisane od nowa (`synclocal_settings.py`,
+`synclocal_fusion.py`, `synclocal_ui.py`, `synclocal_files.py`), a ikony narysowane od nowa
+(`tools/make_icons.py`). Kopia z chmury, przywracanie, galeria i aplikacja na Linuksa były
+od początku napisane w ramach SyncLocal360.
 
-- `synclocal_core.py` – zapis aktywnego projektu do lokalnego folderu
-  (`save_current_document_to_vault`), ustawienia (`load_settings`, `save_settings`,
-  `get_vault_dir`), identyfikator projektu (`get_or_create_doc_id`), `sanitize_filename`,
-  `resolve_unique_folder`, `import_from_vault` oraz mechanizm autozapisu,
-- `SyncLocal360.py` – przyciski i okna „Szybki Zapis” oraz „Ustawienia”, dodawanie przycisków
-  do panelu,
-- układ folderu kopii i format `config.json` (pola `folder`, `doc_id`, `displayname`, `file`,
-  `thumbnail`, `version`, `tag` …), grupa atrybutu `NoCloud`/`doc_id`,
-- ikony przycisków „Szybki Zapis” i „Ustawienia”.
+Zgodny z NoCloud2 pozostaje format danych, żeby istniejące kopie dalej działały:
+układ folderu kopii (`<Nazwa>/<Nazwa>.f3d`, `.png`, `config.json`, `versions/`), nazwy pól
+`config.json` (`folder`, `doc_id`, `displayname`, `file`, `thumbnail`, `version`, `tag` …)
+oraz odczyt identyfikatora projektu z atrybutu `NoCloud`/`doc_id` w plikach Fusion.
 
-Nowe w SyncLocal360:
-
-- **Kopia z chmury** (`synclocal_backup.py`) – wsadowy zapis projektów i plików z chmury Fusion,
-  eksport do STEP, miniatury z chmury, wznawianie, log na bieżąco,
-- **Przywróć do chmury** (`synclocal_restore.py`) – wgrywanie kopii do chmury z odtworzeniem
-  projektów i folderów,
-- **Galeria** (`synclocal_gallery.py`, `resources/gallery/`) – kategorie, etykiety, notatki,
-  otwieranie plików; napisana od nowa (nie jest to galeria z NoCloud2),
-- **Aplikacja na Linuksa** (`linux/`) – samodzielna galeria jako AppImage,
-- własny panel na pasku narzędzi, naprawiony autozapis, narzędzia w `tools/`.
-
-Usunięte z oryginału: galeria i eksporter R2P (zamknięta aplikacja `nocloud-app.exe`),
-`migrator.py`, `ready2print.py`, mechanizm plików `.flag`, nieużywane funkcje odczytu
-folderu (`scan_vault`, `list_versions`) i konfiguracja edytora `.vscode/` z oryginału.
+Wydania 1.0.0–1.0.6 zawierają kod NoCloud2; obowiązuje w nich uznanie autorstwa
+Kamila Sokalskiego opisane w ich pliku NOTICE.md.
 
 ## Znaki towarowe
 

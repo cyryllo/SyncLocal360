@@ -1,8 +1,6 @@
 //! SyncLocal360 Galeria - samodzielna aplikacja na Linuksa.
 //!
-//! Część projektu SyncLocal360, opartego na dodatku NoCloud2 autorstwa
-//! Kamila Sokalskiego (https://modelowanie3d.org), wydanym na licencji
-//! otwartej z wymogiem uznania autorstwa.
+//! Część projektu SyncLocal360 (Cyryl Sochacki).
 //!
 //! Interfejs to ten sam plik co w dodatku Fusion (`resources/gallery/index.html`).
 //! W Fusion strona rozmawia z serwerem HTTP w Pythonie (`synclocal_gallery.py`),

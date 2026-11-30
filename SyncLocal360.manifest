@@ -2,11 +2,11 @@
 	"autodeskProduct":	"Fusion",
 	"type":	"addin",
 	"id":	"SyncLocal360",
-	"author":	"Cyryl Sochacki; na bazie NoCloud2 - Kamil Sokalski (modelowanie3d.org)",
+	"author":	"Cyryl Sochacki",
 	"description":	{
 		"":	"Lokalne kopie projektów Fusion: szybki zapis, wsadowa kopia z chmury (.f3d / .step) i przywracanie projektów do chmury."
 	},
-	"version":	"1.0.6",
+	"version":	"1.1.0",
 	"runOnStartup":	true,
 	"supportedOS":	"windows|mac",
 	"editEnabled":	true

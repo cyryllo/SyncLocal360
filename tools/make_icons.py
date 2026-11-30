@@ -5,8 +5,10 @@ Użycie:
     python3 tools/make_icons.py resources/icons/backup        # strzałka w dół
     python3 tools/make_icons.py resources/icons/restore --up  # strzałka w górę
     python3 tools/make_icons.py resources/icons/gallery --grid # siatka miniatur (galeria)
+    python3 tools/make_icons.py resources/icons/save --save    # tacka ze strzałką (Szybki Zapis)
+    python3 tools/make_icons.py resources/icons/gear --gear    # zębatka (Ustawienia)
 """
-import zlib, struct, sys, os
+import zlib, struct, sys, os, math
 def png(path, w, h, px):
     raw = b''.join(b'\x00' + bytes(sum((px[y*w+x] for x in range(w)), ())) for y in range(h))
     def chunk(t, d): return struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t+d) & 0xffffffff)
@@ -17,6 +19,33 @@ def inside_cloud(u, v):
     return 0.18 <= u <= 0.86 and 0.52 <= v <= 0.70 and not (u < 0.18 or u > 0.86)
 UP = "--up" in sys.argv
 GRID = "--grid" in sys.argv
+SAVE = "--save" in sys.argv
+GEAR = "--gear" in sys.argv
+
+def inside_tray(u, v):
+    """Tacka (dysk) - niska, zaokrąglona belka u dołu."""
+    x0, x1, y0, y1, r = 0.10, 0.90, 0.66, 0.90, 0.07
+    if not (x0 <= u <= x1 and y0 <= v <= y1): return False
+    cx = min(max(u, x0 + r), x1 - r); cy = min(max(v, y0 + r), y1 - r)
+    return (u - cx) ** 2 + (v - cy) ** 2 <= r * r
+
+def inside_save_arrow(u, v):
+    """Strzałka w dół nad tacką."""
+    if 0.43 <= u <= 0.57 and 0.08 <= v <= 0.42: return True
+    return 0.34 <= v <= 0.60 and abs(u - 0.5) <= (0.60 - v) * 1.05
+
+def inside_tray_slot(u, v):
+    """Jasna szczelina na tacce."""
+    return 0.62 <= u <= 0.80 and 0.76 <= v <= 0.80
+
+def inside_gear(u, v):
+    """Zębatka: 8 zębów, otwór w środku."""
+    x, y = u - 0.5, v - 0.5
+    r = math.hypot(x, y)
+    if r < 0.15: return False
+    a = (math.atan2(y, x) % (2 * math.pi / 8)) / (2 * math.pi / 8)
+    tooth = 0.25 <= a <= 0.75
+    return r <= (0.47 if tooth else 0.36)
 
 def inside_grid(u, v):
     """Cztery zaokrąglone kwadraty 2x2."""
@@ -45,6 +74,11 @@ def render(n):
                     u = (x + (sx+.5)/ss)/n; v = (y + (sy+.5)/ss)/n
                     if GRID:
                         if inside_grid(u, v): c += 1
+                    elif GEAR:
+                        if inside_gear(u, v): c += 1
+                    elif SAVE:
+                        if inside_tray_slot(u, v): a += 1
+                        elif inside_tray(u, v) or inside_save_arrow(u, v): c += 1
                     elif inside_arrow(u, v): a += 1
                     elif inside_cloud(u, v): c += 1
             tot = ss*ss; cov = (c+a)/tot

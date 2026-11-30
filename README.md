@@ -6,12 +6,9 @@ SyncLocal360 pomaga wyjść z chmury Autodesk Fusion bez utraty dorobku. Pobiera
 projektów na Twój dysk (`.f3d` + `.step` + miniatury), pozwala ją uporządkować w galerii
 i otwierać modele w programach dostępnych na Linuksie – MitCad, FreeCAD, SolidCraft i innych.
 
-> **Pliki Fusion `.f3d` otworzysz na Linuksie.** Otwarty CAD [MitCad](https://mitcad.org/)
-> wczytuje `.f3d` razem z historią projektu, czyli szkicami, operacjami i parametrami, a nie tylko
-> jako „martwą” bryłę. Galeria SyncLocal360 sama znajduje MitCad i otwiera nim `.f3d` dwuklikiem.
-
-Projekt jest oparty na dodatku **NoCloud2** autorstwa **Kamila Sokalskiego**
-([modelowanie3d.org](https://modelowanie3d.org)) – zob. [Autorzy i licencja](#autorzy-i-licencja).
+> **Pliki Fusion `.f3d` na Linuksie.** Otwarty CAD [MitCad](https://mitcad.org/) potrafi
+> zaimportować `.f3d` razem z historią projektu (szkice, operacje, parametry). Na co dzień galeria
+> otwiera dwuklikiem pracę zapisaną w programie na Linuksie (np. `.mitcad`, `.FCStd`) albo `.step`.
 
 ![Galeria SyncLocal360 na Linuksie](docs/img/galeria.png)
 
@@ -319,11 +316,11 @@ Galeria w Fusion i aplikacja na Linuksa używają tej samej strony:
 
 ## Autorzy i licencja
 
-- **Cyryl Sochacki** – SyncLocal360 (kopia z chmury, przywracanie, galeria, aplikacja na Linuksa).
-- **Kamil Sokalski** – autor oryginalnego dodatku **NoCloud2**
-  ([modelowanie3d.org](https://modelowanie3d.org)), na którym SyncLocal360 jest oparty.
+Autor: **Cyryl Sochacki**.
 
-NoCloud2 został udostępniony na licencji otwartej z wymogiem uznania autorstwa.
-Z oryginału pochodzą m.in. Szybki Zapis, ustawienia, autozapis, format folderu kopii
-(`config.json`) i ikony Szybkiego Zapisu i Ustawień. Dokładny spis: [NOTICE.md](NOTICE.md).
-Korzystając z kodu SyncLocal360, zachowaj informację o obu autorach.
+SyncLocal360 zaczynał (11.11.2026) jako fork dodatku **NoCloud2** Kamila Sokalskiego
+([modelowanie3d.org](https://modelowanie3d.org)). Od wersji **1.1.0** części pochodzące z NoCloud2
+(Szybki Zapis, ustawienia, autozapis, przyciski i ich ikony) są napisane i narysowane od nowa.
+Z dawnym dodatkiem zgodny pozostaje tylko format danych – układ folderu kopii i pola `config.json` –
+żeby istniejące kopie dalej działały. Wydania do 1.0.6 zawierają kod NoCloud2 i obowiązuje w nich
+uznanie autorstwa opisane w ich pliku NOTICE. Szczegóły: [NOTICE.md](NOTICE.md).
