@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Generuje ikony przycisków (chmura ze strzałką) bez zewnętrznych bibliotek.
 
 Użycie:

@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Buduje paczkę dodatku dla Fusion: dist/SyncLocal360_<wersja>.zip
 
 W środku jest folder SyncLocal360/ (Fusion wymaga, żeby nazwa folderu była taka
@@ -20,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ADDIN_ID = 'SyncLocal360'
 
 # Pliki i katalogi z głównego folderu, które wchodzą do paczki.
-INCLUDE_FILES = ['SyncLocal360.manifest', 'NOTICE.md', 'README.md']
+INCLUDE_FILES = ['SyncLocal360.manifest', 'LICENSE', 'NOTICE.md', 'README.md']
 INCLUDE_GLOBS_PY = True          # wszystkie *.py z głównego folderu
 INCLUDE_DIRS = ['resources']
 SKIP_NAMES = {'__pycache__', '.DS_Store', 'Thumbs.db'}

@@ -1,5 +1,10 @@
 # SyncLocal360 – autor i historia projektu
 
+## Licencja
+
+SyncLocal360 jest udostępniony na licencji GNU General Public License w wersji 3 lub
+(według uznania) dowolnej nowszej – GPL-3.0-or-later. Pełny tekst: plik `LICENSE`.
+
 ## Autor
 
 **Cyryl Sochacki** – dodatek do Autodesk Fusion (kopia z chmury, przywracanie do chmury,

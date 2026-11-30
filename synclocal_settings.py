@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: GPL-3.0-or-later
 """
 SyncLocal360 - ustawienia dodatku (plik synclocal_settings.json obok dodatku).
 

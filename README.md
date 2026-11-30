@@ -316,7 +316,9 @@ Galeria w Fusion i aplikacja na Linuksa używają tej samej strony:
 
 ## Autorzy i licencja
 
-Autor: **Cyryl Sochacki**.
+Autor: **Cyryl Sochacki**. Licencja: **GNU GPL w wersji 3 lub nowszej** (GPL-3.0-or-later) –
+pełny tekst w pliku [LICENSE](LICENSE). Możesz używać, zmieniać i rozpowszechniać SyncLocal360,
+także zmienione wersje, pod warunkiem udostępnienia ich na tej samej licencji wraz z kodem źródłowym.
 
 SyncLocal360 zaczynał (11.11.2026) jako fork dodatku **NoCloud2** Kamila Sokalskiego
 ([modelowanie3d.org](https://modelowanie3d.org)). Od wersji **1.1.0** części pochodzące z NoCloud2

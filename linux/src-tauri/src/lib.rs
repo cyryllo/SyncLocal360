@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SyncLocal360 Galeria - samodzielna aplikacja na Linuksa.
 //!
 //! Część projektu SyncLocal360 (Cyryl Sochacki).

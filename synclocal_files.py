@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: GPL-3.0-or-later
 """
 SyncLocal360 - pliki w folderze kopii: nazwy folderów projektów, zapis przez
 ścieżkę ASCII i ochrona plików zmienionych poza Fusion.

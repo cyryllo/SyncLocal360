@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Poprawia paczkę .deb galerii zbudowaną przez Tauri, żeby pasowała do repozytorium
 # APT deb.cyryllo.pl (zasady: ~/Projekty/apt-selfhost/INSTRUKCJA-DLA-PROJEKTOW.md).
 #
@@ -8,7 +9,7 @@
 #   * .desktop:    „SyncLocal360 Galeria.desktop” -> synclocal360-galeria.desktop (ta sama nazwa
 #                  co okno programu i wpis, który AppImage robi w ~/.local/share/applications),
 #   * ikona 256 px w katalogu „256x256@2” -> 256x256,
-#   * licencja:    NOTICE.md -> /usr/share/doc/synclocal360-galeria/copyright.
+#   * licencja:    GPL-3.0-or-later + NOTICE.md -> /usr/share/doc/synclocal360-galeria/copyright.
 #
 # Użycie: tools/fix_deb.sh <wejście.deb> <wyjście.deb>
 # Część projektu SyncLocal360 (Cyryl Sochacki).
@@ -51,10 +52,25 @@ if [ -d "$ICONS/256x256@2" ]; then
 fi
 test -f "$ICONS/256x256/apps/$PKG.png"
 
-# Licencja i autorzy.
+# Licencja i autorzy (format Debiana; pełny tekst GPL jest w /usr/share/common-licenses/GPL-3).
 DOC=$P/usr/share/doc/$PKG
 mkdir -p "$DOC"
-cp "$ROOT/NOTICE.md" "$DOC/copyright"
+{
+  echo 'Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/'
+  echo 'Upstream-Name: SyncLocal360'
+  echo 'Source: https://github.com/cyryllo/SyncLocal360'
+  echo
+  echo 'Files: *'
+  echo 'Copyright: 2026 Cyryl Sochacki'
+  echo 'License: GPL-3.0-or-later'
+  echo ' This program is free software: you can redistribute it and/or modify it under'
+  echo ' the terms of the GNU General Public License as published by the Free Software'
+  echo ' Foundation, either version 3 of the License, or (at your option) any later version.'
+  echo ' .'
+  echo ' On Debian systems, the complete text of the GNU General Public License version 3'
+  echo ' can be found in /usr/share/common-licenses/GPL-3.'
+} > "$DOC/copyright"
+cp "$ROOT/NOTICE.md" "$DOC/NOTICE.md"
 
 # Pola control.
 CTRL=$P/DEBIAN/control

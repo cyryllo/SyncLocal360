@@ -1,7 +1,7 @@
 {
   "name": "synclocal360-galeria",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "scripts": {
     "dev": "tauri dev",
     "build": "tauri build",
@@ -9,5 +9,6 @@
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2"
-  }
+  },
+  "license": "GPL-3.0-or-later"
 }
