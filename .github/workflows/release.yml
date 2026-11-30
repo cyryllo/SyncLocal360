@@ -1,5 +1,7 @@
-# Wydanie: po wysłaniu tagu vX.Y.Z GitHub buduje AppImage galerii na Linuksa
-# i ZIP dodatku do Fusion, liczy sumy SHA256 i tworzy wydanie (Releases).
+# Wydanie: po wysłaniu tagu vX.Y.Z GitHub buduje AppImage i paczkę .deb galerii na Linuksa
+# oraz ZIP dodatku do Fusion, liczy sumy SHA256 i tworzy wydanie (Releases).
+# Paczkę .deb publikuje się potem w repozytorium APT deb.cyryllo.pl (lokalnie, z kluczem
+# użytkownika): ~/Projekty/apt-selfhost/build-repo.sh --github cyryllo/SyncLocal360@vX.Y.Z
 # Opis wydania: release-notes/vX.Y.Z.md (gdy brak – opis wygenerowany z commitów).
 name: Wydanie
 
@@ -68,7 +70,7 @@ jobs:
         working-directory: linux/src-tauri
         run: cargo test --locked
 
-      - name: Budowanie AppImage
+      - name: Budowanie AppImage i .deb
         working-directory: linux
         env:
           APPIMAGE_EXTRACT_AND_RUN: 1
@@ -82,15 +84,19 @@ jobs:
           python3 tools/build_fusion_zip.py
           cp linux/src-tauri/target/release/bundle/appimage/*.AppImage \
             "dist/SyncLocal360-Galeria-${VER}-x86_64.AppImage"
+          DEB=(linux/src-tauri/target/release/bundle/deb/*.deb)
+          tools/fix_deb.sh "${DEB[0]}" "dist/synclocal360-galeria_${VER}_amd64.deb"
           cd dist
-          sha256sum "SyncLocal360_${VER}.zip" "SyncLocal360-Galeria-${VER}-x86_64.AppImage" > SHA256SUMS.txt
+          sha256sum "SyncLocal360_${VER}.zip" "SyncLocal360-Galeria-${VER}-x86_64.AppImage" \
+            "synclocal360-galeria_${VER}_amd64.deb" > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
       - name: Wydanie na GitHubie
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          FILES=("dist/SyncLocal360_${VER}.zip" "dist/SyncLocal360-Galeria-${VER}-x86_64.AppImage" dist/SHA256SUMS.txt)
+          FILES=("dist/SyncLocal360_${VER}.zip" "dist/SyncLocal360-Galeria-${VER}-x86_64.AppImage"
+                 "dist/synclocal360-galeria_${VER}_amd64.deb" dist/SHA256SUMS.txt)
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${FILES[@]}" --clobber
           else

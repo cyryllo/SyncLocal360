@@ -1,6 +1,6 @@
 # SyncLocal360 Galeria – aplikacja na Linuksa
 
-Samodzielna aplikacja (AppImage) do przeglądania i porządkowania lokalnych kopii
+Samodzielna aplikacja (paczka .deb albo AppImage) do przeglądania i porządkowania lokalnych kopii
 projektów zrobionych dodatkiem SyncLocal360. Nie potrzebuje Fusion.
 
 - wybór folderu z kopiami (pamięta ostatnio używane),
@@ -12,7 +12,11 @@ projektów zrobionych dodatkiem SyncLocal360. Nie potrzebuje Fusion.
 - uruchomiona z AppImage dodaje się do menu programów: `~/.local/share/applications/synclocal360-galeria.desktop`
   i ikony `~/.local/share/icons/hicolor/*/apps/synclocal360-galeria.png`. Przy każdym starcie wpis
   jest odświeżany (po aktualizacji wskazuje nowy plik AppImage). Nie robi tego, gdy ten sam plik
-  zintegrowało już inne narzędzie (np. AppImageLauncher). Usunięcie z menu: skasuj te pliki.
+  zintegrowało już inne narzędzie (np. AppImageLauncher) ani gdy zainstalowana jest paczka .deb.
+  Usunięcie z menu: skasuj te pliki. Wersja z paczki .deb sama usuwa taki wpis po AppImage,
+- paczka .deb (`synclocal360-galeria`, repozytorium https://deb.cyryllo.pl): Tauri buduje ją razem
+  z AppImage, a `../tools/fix_deb.sh` poprawia nazwę paczki, opiekuna, plik `.desktop`, ikonę 256 px
+  i dokłada licencję (`/usr/share/doc/synclocal360-galeria/copyright`).
 
 Interfejs to ten sam plik co w dodatku: `../resources/gallery/index.html`.
 

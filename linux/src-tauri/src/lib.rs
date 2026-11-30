@@ -644,6 +644,23 @@ const MENU_ICONS: [(&str, &[u8]); 4] = [
     ("512x512", include_bytes!("../icons/icon.png")),
 ];
 
+const SYSTEM_DESKTOP: &str = "/usr/share/applications/synclocal360-galeria.desktop";
+
+/// Galeria z paczki .deb: usuwa wpis w menu, który wcześniej zrobiła wersja AppImage
+/// (ta sama nazwa pliku ma pierwszeństwo przed wpisem systemowym, a po skasowaniu AppImage
+/// jej TryExec ukryłby program z menu). Rusza tylko pliki oznaczone DESKTOP_MARK.
+fn remove_appimage_menu_entry(data: &Path) -> bool {
+    let entry = data.join("applications").join(format!("{DESKTOP_NAME}.desktop"));
+    if !fs::read_to_string(&entry).is_ok_and(|t| t.lines().any(|l| l == DESKTOP_MARK)) {
+        return false;
+    }
+    let _ = fs::remove_file(&entry);
+    for (size, _) in MENU_ICONS {
+        let _ = fs::remove_file(data.join("icons/hicolor").join(size).join("apps").join(format!("{DESKTOP_NAME}.png")));
+    }
+    true
+}
+
 fn data_home() -> PathBuf {
     std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).filter(|p| p.is_absolute())
         .unwrap_or_else(|| home_dir().join(".local/share"))
@@ -691,6 +708,10 @@ fn install_menu_entry(appimage: Option<PathBuf>, data: &Path) -> Result<bool, St
     let Some(appimage) = appimage.filter(|p| p.is_file()) else {
         return Ok(false);
     };
+    // Wersja z AppImage, choć jest zainstalowana paczka .deb: menu ma już wpis systemowy.
+    if Path::new(SYSTEM_DESKTOP).is_file() {
+        return Ok(false);
+    }
     let appimage = appimage.to_string_lossy().to_string();
     let apps = data.join("applications");
     let target = apps.join(format!("{DESKTOP_NAME}.desktop"));
@@ -1066,7 +1087,10 @@ pub fn run() {
                 .unwrap_or_default();
             add_detected_apps(&mut settings);
             add_native_exts(&mut settings);
-            if let Err(e) = install_menu_entry(std::env::var_os("APPIMAGE").map(PathBuf::from), &data_home()) {
+            let appimage = std::env::var_os("APPIMAGE").map(PathBuf::from);
+            if appimage.is_none() && Path::new(SYSTEM_DESKTOP).is_file() {
+                remove_appimage_menu_entry(&data_home());
+            } else if let Err(e) = install_menu_entry(appimage, &data_home()) {
                 eprintln!("Nie udało się dodać galerii do menu programów: {e}");
             }
             let state = AppState { settings: Mutex::new(settings), settings_path, write_lock: Mutex::new(()) };
@@ -1276,6 +1300,13 @@ mod menu_tests {
         fs::write(data.join("applications/appimagekit_x.desktop"),
             format!("[Desktop Entry]\nExec={} %U\n", v1.display())).unwrap();
         assert!(!install_menu_entry(Some(v1), &data).unwrap());
+        // wersja z paczki .deb sprząta wpis z AppImage, cudzych plików nie rusza
+        assert!(remove_appimage_menu_entry(&data));
+        assert!(!entry.exists());
+        assert!(!data.join("icons/hicolor/256x256/apps/synclocal360-galeria.png").exists());
+        fs::write(&entry, "[Desktop Entry]\nName=cudzy\n").unwrap();
+        assert!(!remove_appimage_menu_entry(&data));
+        assert!(entry.exists());
         let _ = fs::remove_dir_all(&dir);
     }
 }

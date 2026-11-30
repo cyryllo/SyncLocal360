@@ -437,10 +437,11 @@ footer small { color: var(--faint); }
       </div>
       <div class="card">
         <h3>Galeria na Linuksie</h3>
-        <div class="where">plik <code>SyncLocal360-Galeria-&lt;wersja&gt;-x86_64.AppImage</code></div>
-        <ol>
-          <li>Nadaj prawo wykonywania i uruchom:</li>
-        </ol>
+        <div class="where">Debian, Ubuntu i pochodne – z repozytorium <a href="https://deb.cyryllo.pl">deb.cyryllo.pl</a></div>
+<pre>curl -fsSLo /tmp/cyryllo-archive-keyring.deb https://deb.cyryllo.pl/cyryllo-archive-keyring.deb
+sudo apt install /tmp/cyryllo-archive-keyring.deb
+sudo apt update &amp;&amp; sudo apt install synclocal360-galeria</pre>
+        <div class="where">albo dowolna dystrybucja – plik <code>SyncLocal360-Galeria-&lt;wersja&gt;-x86_64.AppImage</code></div>
 <pre>chmod +x SyncLocal360*.AppImage
 ./SyncLocal360*.AppImage</pre>
         <ol start="2">

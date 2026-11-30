@@ -33,7 +33,7 @@ Projekt składa się z dwóch części:
 - [Przejście z Fusion na Linuksa krok po kroku](#przejście-z-fusion-na-linuksa-krok-po-kroku)
 - [Gdzie trzymać kopie – Windows i Linux razem](#gdzie-trzymać-kopie--windows-i-linux-razem)
 - [Dodatek do Fusion](#dodatek-do-fusion)
-- [Galeria na Linuksie (AppImage)](#galeria-na-linuksie-appimage)
+- [Galeria na Linuksie](#galeria-na-linuksie)
 - [Układ folderu kopii](#układ-folderu-kopii)
 - [Ograniczenia – przeczytaj przed migracją](#ograniczenia--przeczytaj-przed-migracją)
 - [Częste pytania](#częste-pytania)
@@ -166,9 +166,23 @@ zostaną założone, a pliki o tej samej nazwie – pominięte.
 > **Funkcja eksperymentalna.** Przywracanie nie zostało jeszcze sprawdzone na dużej bazie.
 > Przetestuj je najpierw na jednym małym projekcie.
 
-## Galeria na Linuksie (AppImage)
+## Galeria na Linuksie
 
 Samodzielna aplikacja – nie potrzebuje Fusion ani przeglądarki.
+
+### Instalacja z repozytorium (Debian, Ubuntu i pochodne)
+
+    curl -fsSLo /tmp/cyryllo-archive-keyring.deb https://deb.cyryllo.pl/cyryllo-archive-keyring.deb
+    sudo apt install /tmp/cyryllo-archive-keyring.deb
+    sudo apt update && sudo apt install synclocal360-galeria
+
+Kolejne wersje przychodzą ze zwykłą aktualizacją systemu. Pozostałe programy: https://deb.cyryllo.pl
+
+Można też pobrać sam plik `synclocal360-galeria_<wersja>_amd64.deb` z [Releases](../../releases)
+i zainstalować go poleceniem `sudo apt install ./synclocal360-galeria_*.deb`
+(Debian 12, Ubuntu 22.04 i nowsze).
+
+### AppImage (dowolna dystrybucja)
 
 1. Pobierz `SyncLocal360-Galeria-<wersja>-x86_64.AppImage` z [Releases](../../releases).
 2. `chmod +x SyncLocal360*.AppImage` i uruchom (albo „Właściwości → Uprawnienia → Wykonywanie”).
